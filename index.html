@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoffeeBreak®</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+
+<div class="floating-glow"></div>
+
+<nav>
+    <div class="logo">CoffeeBreak®</div>
+
+    <div class="menu">
+        <a href="#produto">Produto</a>
+        <a href="#funciona">Funcionamento</a>
+        <a href="#beneficios">Benefícios</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <span class="tag">
+        PRODUTIVIDADE • FOCO • TECNOLOGIA
+    </span>
+
+    <h1>
+        O mundo inteiro está disputando sua atenção.
+    </h1>
+
+    <p>
+        Nós criamos um lugar para guardá-la.
+    </p>
+
+    <a href="#produto" class="btn">
+        Conhecer Produto
+    </a>
+
+</section>
+
+<section id="produto" class="produto">
+
+    <div class="texto">
+
+        <span class="mini-title">
+            COFFEEBREAK®
+        </span>
+
+        <h2>
+            A cafeteira que prepara foco,
+            não café.
+        </h2>
+
+        <p>
+            Um dispositivo criado para ajudar estudantes e profissionais
+            a reduzirem distrações digitais durante momentos importantes
+            de estudo e trabalho.
+        </p>
+
+    </div>
+
+    <div class="imagem">
+
+        <!-- COLOQUE SUA FOTO AQUI -->
+
+        <img src="./img/coffeebrak.png" alt="CoffeeBreak">
+
+    </div>
+
+</section>
+
+<section class="problema reveal">
+
+    <h2>O Problema</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>📱 Notificações</h3>
+            <p>
+                Interrompem constantemente nossa atenção.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Falta de Foco</h3>
+            <p>
+                Pequenas distrações reduzem a produtividade.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>⏳ Tempo Perdido</h3>
+            <p>
+                Recuperar a concentração pode levar vários minutos.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="funciona" class="funciona reveal">
+
+    <h2>Como Funciona</h2>
+
+    <div class="steps">
+
+        <div class="step">
+            <span>01</span>
+            <h3>Insira o celular</h3>
+        </div>
+
+        <div class="step">
+            <span>02</span>
+            <h3>Carregamento por indução</h3>
+        </div>
+
+        <div class="step">
+            <span>03</span>
+            <h3>Timer Pomodoro inicia</h3>
+        </div>
+
+        <div class="step">
+            <span>04</span>
+            <h3>Mais foco e produtividade</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="beneficios" class="beneficios reveal">
+
+    <h2>Diferenciais</h2>
+
+    <div class="grid">
+
+        <div>✓ Carregamento sem fio</div>
+        <div>✓ Compartimento oculto</div>
+        <div>✓ Método Pomodoro</div>
+        <div>✓ Design Minimalista</div>
+        <div>✓ Menos distrações</div>
+        <div>✓ Mais produtividade</div>
+
+    </div>
+
+</section>
+
+<section class="cta">
+
+    <h2>
+        O foco não é encontrado.
+        É protegido.
+    </h2>
+
+    <p>
+        CoffeeBreak®
+    </p>
+
+</section>
+
+<script>
+
+const observer = new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('show');
+
+}
+
+});
+
+});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+
+observer.observe(el);
+
+});
+
+const glow = document.querySelector('.floating-glow');
+
+document.addEventListener('mousemove',(e)=>{
+
+glow.style.left = e.clientX - 250 + 'px';
+glow.style.top = e.clientY - 250 + 'px';
+
+});
+
+const produto = document.querySelector('.imagem img');
+
+document.addEventListener('mousemove',(e)=>{
+
+let x = (window.innerWidth/2 - e.clientX)/40;
+let y = (window.innerHeight/2 - e.clientY)/40;
+
+produto.style.transform =
+`rotateY(${x}deg) rotateX(${-y}deg)`;
+
+});
+
+window.addEventListener('scroll',()=>{
+
+const nav = document.querySelector('nav');
+
+if(window.scrollY > 50){
+
+nav.classList.add('scroll');
+
+}else{
+
+nav.classList.remove('scroll');
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
